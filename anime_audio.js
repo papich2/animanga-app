@@ -74,11 +74,12 @@
   }
 
   function syncButtons() {
+    const isJa = document.documentElement.lang === "ja";
     document.querySelectorAll("[data-audio-toggle]").forEach((btn) => {
       btn.classList.toggle("playing", playing);
       btn.setAttribute("aria-pressed", String(playing));
       const lbl = btn.querySelector("[data-audio-lbl]");
-      if (lbl) lbl.textContent = playing ? "Tokyo Lo-Fi · ON" : "Tokyo Lo-Fi";
+      if (lbl) lbl.textContent = isJa ? (playing ? "東京ローファイ · ON" : "東京ローファイ") : (playing ? "Tokyo Lo-Fi · ON" : "Tokyo Lo-Fi");
     });
   }
 
@@ -132,5 +133,5 @@
     document.querySelectorAll("[data-audio-toggle]").forEach((b) => b.addEventListener("click", toggle));
   });
 
-  window.ANV_AUDIO = { toggle, uiClick, unlockChime };
+  window.ANV_AUDIO = { toggle, uiClick, unlockChime, syncButtons };
 })();

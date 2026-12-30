@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#06070A" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body data-mode="all">
   <canvas id="emberCanvas" aria-hidden="true"></canvas>
@@ -35,14 +35,18 @@
 
       <!-- Kinetic 3-Way Dual Mode Switcher -->
       <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Content mode">
-        <button class="ms-btn active" data-mode="all" type="button">✦ ALL</button>
-        <button class="ms-btn" data-mode="anime" type="button">▶ ANIME</button>
-        <button class="ms-btn" data-mode="manga" type="button">📖 MANGA</button>
+        <button class="ms-btn active" data-mode="all" data-i18n="modeAll" type="button">✦ ALL</button>
+        <button class="ms-btn" data-mode="anime" data-i18n="modeAnime" type="button">▶ ANIME</button>
+        <button class="ms-btn" data-mode="manga" data-i18n="modeManga" type="button">📖 MANGA</button>
       </div>
 
       <div class="nav-right">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button class="ls-btn active" data-lang="en" type="button">EN</button>
+          <button class="ls-btn" data-lang="ja" type="button">日本語</button>
+        </div>
         <a href="#vault" class="nav-list-pill" id="navMyListBtn">
-          <span>★ 2027 List</span>
+          <span data-i18n="navList">★ 2027 List</span>
           <span class="nav-count" id="navListCount">0</span>
         </a>
         <button class="audio-pill" data-audio-toggle type="button" aria-pressed="false">
@@ -66,13 +70,13 @@
 
         <div class="hero-top-hud">
           <div class="hud-left">
-            <span class="live-pill"><i class="dot"></i> 250,000+ ANIME &amp; MANGA · ANILIST LIVE</span>
+            <span class="live-pill"><i class="dot"></i> <span data-i18n="livePill">250,000+ ANIME &amp; MANGA · ANILIST LIVE</span></span>
             <span class="hud-jp-stamp">2027 深夜アーカイブ</span>
           </div>
           <div class="hud-right">
             <div class="curator-pill">
               <img src="avatar.jpg" alt="@crlaze" />
-              <span>Curated by <b>@crlaze</b></span>
+              <span id="curatorText">Curated by <b>@crlaze</b></span>
             </div>
             <span class="score-pill" id="heroScorePill">★ 8.3 / 10</span>
           </div>
@@ -90,13 +94,13 @@
 
             <!-- SIGNATURE DUAL BRIDGE BANNER -->
             <div class="bridge-banner" id="heroBridgeBanner">
-              <span class="bb-tag">⚡ ANIME → MANGA BRIDGE</span>
+              <span class="bb-tag" data-i18n="bridgeTag">⚡ ANIME → MANGA BRIDGE</span>
               <span class="bb-text" id="heroBridgeText">S2 Shibuya ends at Ch. 137 · Start Manga at Ch. 138</span>
             </div>
 
             <div class="hero-actions">
-              <button class="btn-primary" id="heroOpenBtn" type="button">▶ Watch Trailer &amp; Open Vault</button>
-              <button class="btn-ghost" id="heroReadBtn" type="button">📖 Jump to Manga</button>
+              <button class="btn-primary" id="heroOpenBtn" data-i18n="heroOpen" type="button">▶ Watch Trailer &amp; Open Vault</button>
+              <button class="btn-ghost" id="heroReadBtn" data-i18n="heroRead" type="button">📖 Jump to Manga</button>
               <button class="btn-star" id="heroSaveBtn" type="button">★ Save</button>
             </div>
           </div>
@@ -122,15 +126,15 @@
       <section class="vault-sec" id="vault">
         <div class="vault-header">
           <div>
-            <div class="sec-kicker">DUAL SANCTUARY · ANIME WATCH + MANGA READ + EXACT CHAPTER BRIDGES</div>
-            <h2 class="sec-h2">The <em>250,000+</em> AniManga Vault</h2>
+            <div class="sec-kicker" data-i18n="vaultKicker">DUAL SANCTUARY · ANIME WATCH + MANGA READ + EXACT CHAPTER BRIDGES</div>
+            <h2 class="sec-h2" id="vaultHeading">The <em>250,000+</em> AniManga Vault</h2>
           </div>
 
           <div class="search-wrap">
             <div class="search-box">
               <span class="s-ico">⌕</span>
               <input id="globalSearch" type="text" placeholder="Search 250,000+ Anime & Manga live (Solo Leveling, Berserk, Dandadan, Naruto)..." autocomplete="off" />
-              <button class="rand-btn" id="randomBtn" type="button">🎲 Random Peak</button>
+              <button class="rand-btn" id="randomBtn" data-i18n="randBtn" type="button">🎲 Random Peak</button>
             </div>
             <div class="search-status" id="liveApiNote">Live AniList GraphQL search active · finds any Anime &amp; Manga instantly</div>
           </div>
@@ -138,12 +142,12 @@
 
         <div class="filter-row">
           <div class="filter-pills" id="filterPills">
-            <button class="fpill active" data-cat="all" type="button">🔥 All 36 Iconic Picks</button>
-            <button class="fpill" data-cat="newgen" type="button">⚡ 2026-2027 New-Gen Hype</button>
-            <button class="fpill" data-cat="bridge" type="button">📺 Anime + Manga Bridge</button>
-            <button class="fpill" data-cat="manga" type="button">📖 Manga &amp; Manhwa Gods</button>
-            <button class="fpill" data-cat="toprated" type="button">🏆 Top Rated All-Time</button>
-            <button class="fpill" data-cat="saved" type="button">★ My 2027 List</button>
+            <button class="fpill active" data-cat="all" data-i18n="catAll" type="button">🔥 All 36 Iconic Picks</button>
+            <button class="fpill" data-cat="newgen" data-i18n="catNewgen" type="button">⚡ 2026-2027 New-Gen Hype</button>
+            <button class="fpill" data-cat="bridge" data-i18n="catBridge" type="button">📺 Anime + Manga Bridge</button>
+            <button class="fpill" data-cat="manga" data-i18n="catManga" type="button">📖 Manga &amp; Manhwa Gods</button>
+            <button class="fpill" data-cat="toprated" data-i18n="catTop" type="button">🏆 Top Rated All-Time</button>
+            <button class="fpill" data-cat="saved" data-i18n="catSaved" type="button">★ My 2027 List</button>
           </div>
           <div class="vault-counter" id="vaultCounter"><b>36</b> flagship titles · <b>250,000+</b> live searchable</div>
         </div>
@@ -156,10 +160,10 @@
       <section class="packs-sec" id="packs">
         <div class="packs-head">
           <div>
-            <div class="sec-kicker">ONE-CLICK 2027 COLLECTIONS · ZERO FILLER</div>
-            <h2 class="sec-h2">Curated <em>2027</em> Binge &amp; Read Packs</h2>
+            <div class="sec-kicker" data-i18n="packsKicker">ONE-CLICK 2027 COLLECTIONS · ZERO FILLER</div>
+            <h2 class="sec-h2" id="packsHeading">Curated <em>2027</em> Binge &amp; Read Packs</h2>
           </div>
-          <span class="vault-counter">Save any 6-title pack directly to your 2027 List</span>
+          <span class="vault-counter" data-i18n="packsSub">Save any 6-title pack directly to your 2027 List</span>
         </div>
         <div class="packs-grid" id="packsGrid"></div>
       </section>
@@ -182,7 +186,7 @@
         <button class="tm-close" id="tmCloseBtn" type="button" aria-label="Close">×</button>
         <button class="tm-play-btn hidden" id="tmPlayTrailerBtn" type="button">
           <span class="tm-play-ico">▶</span>
-          <span>Play Official HD Trailer</span>
+          <span data-i18n="playTrailer">Play Official HD Trailer</span>
         </button>
         <div class="tm-iframe-wrap hidden" id="tmIframeWrap"></div>
       </div>
@@ -203,7 +207,7 @@
           <p class="tm-summary" id="tmSummary"></p>
 
           <div class="tm-bridge-card">
-            <div class="tmb-lbl">⚡ ANIME → MANGA CONTINUATION BRIDGE</div>
+            <div class="tmb-lbl" data-i18n="tmBridgeLbl">⚡ ANIME → MANGA CONTINUATION BRIDGE</div>
             <div class="tmb-val" id="tmBridge"></div>
           </div>
 
@@ -223,7 +227,11 @@
   <div class="modal-bg" id="passModal" role="dialog" aria-modal="true">
     <div class="pass-modal">
       <div class="pm-banner">
-        <span class="pm-seal">漫 2027 ANIMANGA PASS · 250,000+ TITLES</span>
+        <span class="pm-seal" data-i18n="pmSeal">漫 2027 ANIMANGA PASS · 250,000+ TITLES</span>
+        <div class="lang-switch pm-lang" role="group" aria-label="Language">
+          <button class="ls-btn active" data-lang="en" type="button">EN</button>
+          <button class="ls-btn" data-lang="ja" type="button">日本語</button>
+        </div>
       </div>
       <div class="pm-body">
         <div class="pm-author">
@@ -234,20 +242,20 @@
               <div class="pm-handle">@crlaze · animanga.app</div>
             </div>
           </div>
-          <span class="pm-pill">Anime + Manga</span>
+          <span class="pm-pill" data-i18n="pmPill">Anime + Manga</span>
         </div>
 
-        <h3 class="pm-title" id="pmTitle">Unlock 250,000+ Anime &amp; Manga</h3>
-        <p class="pm-sub">Instant browser access to Solo Leveling, Jujutsu Kaisen, One Piece, Chainsaw Man, Berserk, Vagabond, exact chapter bridges &amp; live search.</p>
+        <h3 class="pm-title" id="pmTitle" data-i18n="pmTitle">Unlock 250,000+ Anime &amp; Manga</h3>
+        <p class="pm-sub" data-i18n="pmSub">Instant browser access to Solo Leveling, Jujutsu Kaisen, One Piece, Chainsaw Man, Berserk, Vagabond, exact chapter bridges &amp; live search.</p>
 
         <div class="pm-tiles">
           <div class="pm-tile" id="pmTile1">
             <span class="pm-t-ico">♥</span>
-            <div><div class="pm-t-lbl">Like &amp; Bookmark</div><div class="pm-t-sub">Save for 2027</div></div>
+            <div><div class="pm-t-lbl" data-i18n="pmT1">Like &amp; Bookmark</div><div class="pm-t-sub" data-i18n="pmT1Sub">Save for 2027</div></div>
           </div>
           <div class="pm-tile" id="pmTile2">
             <span class="pm-t-ico">↗</span>
-            <div><div class="pm-t-lbl">Share → Copy link</div><div class="pm-t-sub">Includes ?s= tag</div></div>
+            <div><div class="pm-t-lbl" data-i18n="pmT2">Share → Copy link</div><div class="pm-t-sub" data-i18n="pmT2Sub">Includes ?s= tag</div></div>
           </div>
         </div>
 
@@ -257,44 +265,44 @@
         </div>
 
         <div id="pmStep1">
-          <div class="pm-row-hdr"><span>Step 1 · Paste @crlaze post share link</span></div>
-          <p class="pm-hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
+          <div class="pm-row-hdr"><span data-i18n="pmS1Hdr">Step 1 · Paste @crlaze post share link</span></div>
+          <p class="pm-hint" id="pmS1Hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
           <div class="pm-input-box">
             <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/...?s=20" autocomplete="off" />
-            <button class="pm-paste" id="pmPasteBtn" type="button">Paste</button>
+            <button class="pm-paste" id="pmPasteBtn" data-i18n="pmPaste" type="button">Paste</button>
           </div>
           <div class="pm-err" id="pmErr"></div>
-          <button class="pm-cta" id="pmContinueBtn" type="button">Continue to Step 2 →</button>
+          <button class="pm-cta" id="pmContinueBtn" data-i18n="pmContinue" type="button">Continue to Step 2 →</button>
         </div>
 
         <div id="pmStep2" class="hidden">
           <div class="pm-row-hdr">
-            <span>Step 2 · Follow @crlaze on X</span>
-            <span style="color:#34D399;font-family:var(--mono);font-size:11px;">Step 1 Verified ✓</span>
+            <span data-i18n="pmS2Hdr">Step 2 · Follow @crlaze on X</span>
+            <span style="color:#34D399;font-family:var(--mono);font-size:11px;" data-i18n="pmS1Ok">Step 1 Verified ✓</span>
           </div>
-          <p class="pm-hint">Tap Follow below to unlock the entire <b>250,000+ Anime &amp; Manga Sanctuary</b> automatically in 4 seconds.</p>
-          <a class="pm-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="margin-top:12px;">Follow @crlaze on X ↗</a>
+          <p class="pm-hint" id="pmS2Hint">Tap Follow below to unlock the entire <b>250,000+ Anime &amp; Manga Sanctuary</b> automatically in 4 seconds.</p>
+          <a class="pm-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" data-i18n="pmFollow" style="margin-top:12px;">Follow @crlaze on X ↗</a>
           <div class="pm-verify hidden" id="pmVerifyWrap">
             <div class="pm-vbar"><div class="pm-vfill" id="pmVerifyFill"></div></div>
             <div class="pm-vtxt" id="pmVerifyTxt">Verifying @crlaze follow...</div>
           </div>
-          <button class="pm-back" id="pmBackBtn" type="button">← Back to Step 1</button>
+          <button class="pm-back" id="pmBackBtn" data-i18n="pmBack" type="button">← Back to Step 1</button>
         </div>
 
         <div id="pmDone" class="hidden">
           <div class="pm-row-hdr" style="margin-top:14px;">
-            <span style="color:#34D399;">✓ 2027 AniManga Pass Active</span>
+            <span style="color:#34D399;" data-i18n="pmDoneHdr">✓ 2027 AniManga Pass Active</span>
             <span style="font-family:var(--mono);font-size:11px;color:#F5C451;">250,000+ OPEN</span>
           </div>
-          <p class="pm-hint" style="margin-top:8px;">All 36 flagship worlds, HD trailers, exact Anime-to-Manga chapter bridges &amp; live 250,000+ search are unlocked.</p>
-          <button class="pm-cta" id="pmEnterBtn" type="button" style="margin-top:14px;">Enter Sanctuary ↓</button>
+          <p class="pm-hint" style="margin-top:8px;" data-i18n="pmDoneSub">All 36 flagship worlds, HD trailers, exact Anime-to-Manga chapter bridges &amp; live 250,000+ search are unlocked.</p>
+          <button class="pm-cta" id="pmEnterBtn" data-i18n="pmEnter" type="button" style="margin-top:14px;">Enter Sanctuary ↓</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="catalog.js?v=1"></script>
-  <script src="anime_audio.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="catalog.js?v=3"></script>
+  <script src="anime_audio.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

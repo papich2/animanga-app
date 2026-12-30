@@ -8,6 +8,7 @@ window.ANV_CONFIG = {
   passKey: "anv_2027_vault_pass_v1",
   stepKey: "anv_2027_gate_step_v1",
   listKey: "anv_2027_saved_list_v1",
+  langKey: "anv_2027_lang_v1",
   passHours: 24,
   verifySeconds: 4,
   totalCount: "250,000+",
@@ -43,6 +44,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/151807",
     "mode": "both",
     "shortBridge": "S2 -> Ch. 111",
+    "jaShortBridge": "2期 -> 111話から",
+    "jaBridge": "アニメ2期は110話まで · 原作111話から続きを読める",
+    "jaSummary": "「起きろ」。最弱のE級ハンターが謎のシステムに選ばれ、影の君主へと覚醒する圧倒的レベルアップ譚。",
     "tags": [
       "anime",
       "manga",
@@ -79,6 +83,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/113415",
     "mode": "both",
     "shortBridge": "S2 -> Ch. 138",
+    "jaShortBridge": "2期 -> 138話から",
+    "jaBridge": "アニメ2期 渋谷事変は137話まで · マンガ138話から死滅回游へ",
+    "jaSummary": "呪力、領域展開、そして五条悟。渋谷事変から死滅回游へと加速する現代バトル漫画の最高峰。",
     "tags": [
       "anime",
       "manga",
@@ -115,6 +122,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/21",
     "mode": "both",
     "shortBridge": "Ch. 1100+ Free",
+    "jaShortBridge": "1100話+ 無料公開",
+    "jaBridge": "エッグヘッド編突入 · ジャンプ+で最新話を公式配信中",
+    "jaSummary": "1,100話を超えて最終章へ。海賊王を目指すルフィと仲間たちが世界の真実に迫る冒険譚。",
     "tags": [
       "anime",
       "manga",
@@ -151,6 +161,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/127230",
     "mode": "both",
     "shortBridge": "S1 -> Ch. 39",
+    "jaShortBridge": "1期 -> 39話から",
+    "jaBridge": "アニメ1期は38話まで · マンガ39話からレゼ編スタート",
+    "jaSummary": "ポチタと契約しチェンソーの悪魔となったデンジが公安対魔特異課で狂気の戦いに挑む。",
     "tags": [
       "anime",
       "manga",
@@ -187,6 +200,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/154587",
     "mode": "both",
     "shortBridge": "S1 -> Ch. 61",
+    "jaShortBridge": "1期 -> 61話から",
+    "jaBridge": "アニメ1期は60話まで · マンガ61話から続きスタート",
+    "jaSummary": "歴代最高評価アニメ。魔王討伐後の世界で、長命のエルフ・フリーレンが「人を知る旅」へ出る。",
     "tags": [
       "anime",
       "manga",
@@ -224,6 +240,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/171018",
     "mode": "both",
     "shortBridge": "S1 -> Ch. 34",
+    "jaShortBridge": "1期 -> 34話から",
+    "jaBridge": "アニメ1期は33話まで · マンガ34話から（ジャンプ+配信）",
+    "jaSummary": "宇宙人×幽霊×超絶作画。オカルンとモモがノンストップで駆け抜ける怪奇ラブコメバトル。",
     "tags": [
       "anime",
       "manga",
@@ -260,6 +279,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/101922",
     "mode": "both",
     "shortBridge": "S4 -> Ch. 140",
+    "jaShortBridge": "柱稽古 -> 140話",
+    "jaBridge": "柱稽古編は139話まで · 無限城編は140話から開幕",
+    "jaSummary": "ufotableの圧倒的映像美で描く、炭治郎と柱たちの無限城・最終決戦。",
     "tags": [
       "anime",
       "manga",
@@ -296,6 +318,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/16498",
     "mode": "both",
     "shortBridge": "94 Ep · 139 Ch",
+    "jaShortBridge": "全94話 · 全139話",
+    "jaBridge": "完結済 · アニメ全94話 ＆ マンガ全139話",
+    "jaSummary": "巨人に支配された壁の世界からマーレの真実へ。自由を問い続ける現代アニメ史の金字塔。",
     "tags": [
       "anime",
       "manga",
@@ -332,6 +357,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/101348",
     "mode": "both",
     "shortBridge": "S2 -> Ch. 101",
+    "jaShortBridge": "2期 -> 101話から",
+    "jaBridge": "アニメ2期は100話まで · 101話からバルト海戦役編へ",
+    "jaSummary": "復讐に取り憑かれた少年トルフィンが「本当の戦士」へ至る魂の物語。",
     "tags": [
       "anime",
       "manga",
@@ -367,6 +395,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/177709",
     "mode": "both",
     "shortBridge": "Weekly Free",
+    "jaShortBridge": "ジャンプ+毎週配信",
+    "jaBridge": "アニメ放送＆ジャンプ+で公式配信中",
+    "jaSummary": "伝説の殺し屋・坂本太郎が家族と商店を守るため、超絶アクションで刺客を撃退する。",
     "tags": [
       "anime",
       "manga",
@@ -403,6 +434,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/137822",
     "mode": "both",
     "shortBridge": "S2 -> Ch. 150",
+    "jaShortBridge": "2期 -> 150話から",
+    "jaBridge": "U-20戦は149話まで · 150話から新英雄大戦スタート",
+    "jaSummary": "300人の高校生FWが監獄施設でエゴをぶつけ合う、史上最も熱いサッカーサバイバル。",
     "tags": [
       "anime",
       "manga",
@@ -439,6 +473,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/116674",
     "mode": "both",
     "shortBridge": "Cour 3 -> Ch. 662",
+    "jaShortBridge": "第3クール -> 662話",
+    "jaBridge": "千年血戦篇 第3クールは661話まで · 最終章は662話から",
+    "jaSummary": "黒崎一護と護廷十三隊が卍解を解放し、ユーハバッハ率いる滅却師と激突する最終決戦。",
     "tags": [
       "anime",
       "manga",
@@ -476,6 +513,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/30002",
     "mode": "manga",
     "shortBridge": "Manga God · 376 Ch",
+    "jaShortBridge": "神マンガ · 376話+",
+    "jaBridge": "必読ダークファンタジー · 黒い剣士編1話から",
+    "jaSummary": "三浦建太郎が描いた圧倒的筆致と魂の叙事詩。ガッツとグリフィス、蝕の衝撃。",
     "tags": [
       "manga",
       "toprated"
@@ -510,6 +550,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/30656",
     "mode": "manga",
     "shortBridge": "Manga God · 327 Ch",
+    "jaShortBridge": "神マンガ · 327話",
+    "jaBridge": "井上雄彦の傑作 · 全327話",
+    "jaSummary": "宮本武蔵の生き様を圧巻の筆致で描く、時代劇マンガの最高到達点。",
     "tags": [
       "manga",
       "toprated"
@@ -544,6 +587,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/169355",
     "mode": "manga",
     "shortBridge": "Hot Jump · Free",
+    "jaShortBridge": "話題のジャンプ連載",
+    "jaBridge": "新世代ジャンプ看板候補 · ジャンプ+で公式配信",
+    "jaSummary": "奪われた妖刀を取り戻すため、チヒロが映画的コマ割りで斬り裂くダークソードバトル。",
     "tags": [
       "manga",
       "newgen"
@@ -578,6 +624,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/11061",
     "mode": "both",
     "shortBridge": "2011 -> Ch. 340",
+    "jaShortBridge": "アニメ -> 340話",
+    "jaBridge": "アニメ2011版は339話まで · 340話から暗黒大陸編",
+    "jaSummary": "念能力バトルの完成形。ヨークシン、キメラアント、そして王位継承戦へ。",
     "tags": [
       "anime",
       "manga",
@@ -614,6 +663,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/1535",
     "mode": "both",
     "shortBridge": "37 Ep · 108 Ch",
+    "jaShortBridge": "全37話 · 全108話",
+    "jaBridge": "完結済 · アニメ全37話 ＆ マンガ全108話",
+    "jaSummary": "夜神月とLが繰り広げる、アニメ・マンガ史上屈指の頭脳心理戦サスペンス。",
     "tags": [
       "anime",
       "manga",
@@ -649,6 +701,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/5114",
     "mode": "both",
     "shortBridge": "64 Ep · 108 Ch",
+    "jaShortBridge": "全64話 · 全108話",
+    "jaBridge": "完結済 · アニメ全64話 ＆ マンガ全108話",
+    "jaSummary": "等価交換の代償を背負ったエルリック兄弟が国家規模の陰謀に立ち向かう完璧な王道。",
     "tags": [
       "anime",
       "manga",
@@ -685,6 +740,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/21087",
     "mode": "both",
     "shortBridge": "S2 -> Ch. 86",
+    "jaShortBridge": "2期 -> 86話から",
+    "jaBridge": "アニメ2期は85話まで · 86話から怪人協会決戦へ",
+    "jaSummary": "あらゆる敵を一撃で倒すサイタマと、村田雄介による神がかり的作画の融合。",
     "tags": [
       "anime",
       "manga",
@@ -720,6 +778,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/120377",
     "mode": "both",
     "shortBridge": "10 Ep Original",
+    "jaShortBridge": "全10話 オリジナル",
+    "jaBridge": "TRIGGER制作 · 全10話完結オリジナルアニメ",
+    "jaSummary": "サンデヴィスタンとネオンが炸裂するナイトシティ。一瞬を燃やし尽くす傑作。",
     "tags": [
       "anime",
       "manga",
@@ -756,6 +817,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/9253",
     "mode": "both",
     "shortBridge": "24 Ep Classic",
+    "jaShortBridge": "全24話 名作SF",
+    "jaBridge": "完結済 · 全24話 + シュタインズ・ゲート ゼロ",
+    "jaSummary": "偶然生み出したタイムリープが引き起こす運命との戦い。伏線回収の極致。",
     "tags": [
       "anime",
       "manga",
@@ -792,6 +856,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/19",
     "mode": "both",
     "shortBridge": "74 Ep · 162 Ch",
+    "jaShortBridge": "全74話 · 全162話",
+    "jaBridge": "浦沢直樹の傑作 · アニメ全74話 ＆ マンガ全162話",
+    "jaSummary": "一人の少年の命を救った天才脳外科医テンマが、生み出してしまった怪物ヨハンを追う。",
     "tags": [
       "anime",
       "manga",
@@ -828,6 +895,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/34632",
     "mode": "manga",
     "shortBridge": "147 Ch Masterpiece",
+    "jaShortBridge": "全147話 傑作",
+    "jaBridge": "浅野いにお · 全147話完結",
+    "jaSummary": "圧倒的リアリズムとシュールな表現で青春の痛みと孤独をえぐる伝説的マンガ。",
     "tags": [
       "manga",
       "toprated"
@@ -861,6 +931,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/153288",
     "mode": "both",
     "shortBridge": "S1 -> Ch. 39",
+    "jaShortBridge": "1期 -> 39話から",
+    "jaBridge": "アニメ1期は38話まで · ジャンプ+で公式配信",
+    "jaSummary": "怪獣解体業の32歳・日比野カフカが怪獣8号となり、防衛隊の夢を再び追う。",
     "tags": [
       "anime",
       "manga",
@@ -897,6 +970,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/140960",
     "mode": "both",
     "shortBridge": "S2 -> Ch. 60",
+    "jaShortBridge": "2期 -> 60話から",
+    "jaBridge": "アニメ2期は59話まで · ジャンプ+で公式配信",
+    "jaSummary": "凄腕スパイ×殺し屋×超能力少女の仮初め家族が世界平和を守る大人気コメディ。",
     "tags": [
       "anime",
       "manga",
@@ -933,6 +1009,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/1735",
     "mode": "both",
     "shortBridge": "700 Ch Complete",
+    "jaShortBridge": "全700話 完結",
+    "jaBridge": "完結済 · マンガ全700話（暁・ペイン・忍界大戦）",
+    "jaSummary": "暁の襲来、イタチの真実、そして第四次忍界大戦へ。世界中で愛される王道忍者譚。",
     "tags": [
       "anime",
       "manga",
@@ -968,6 +1047,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/144946",
     "mode": "manga",
     "shortBridge": "Dark Shonen Hit",
+    "jaShortBridge": "注目ダーク少年漫画",
+    "jaBridge": "アニメ化話題作 · 週刊少年マガジン連載中",
+    "jaSummary": "奈落へ落とされた少年ルドが、捨てられたゴミに命を宿す「人器」で世界を変える。",
     "tags": [
       "manga",
       "newgen"
@@ -1002,6 +1084,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/119257",
     "mode": "manga",
     "shortBridge": "240+ Color Ch",
+    "jaShortBridge": "240話+ フルカラー",
+    "jaBridge": "世界的人気ウェブトゥーン · 240話以上配信中",
+    "jaSummary": "無名小説の唯一の読者キム・ドクジャが、現実となった滅亡世界で生き残りを懸ける。",
     "tags": [
       "manga",
       "newgen"
@@ -1036,6 +1121,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/31706",
     "mode": "manga",
     "shortBridge": "#2 Rated Manga",
+    "jaShortBridge": "歴代マンガ2位",
+    "jaBridge": "ジョジョ第7部 · 全95話完結",
+    "jaSummary": "1890年アメリカ横断レースを舞台に、回転とスタンドが交錯する荒木飛呂彦の最高傑作。",
     "tags": [
       "manga",
       "toprated"
@@ -1070,6 +1158,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/21459",
     "mode": "both",
     "shortBridge": "430 Ch Complete",
+    "jaShortBridge": "全430話 完結",
+    "jaBridge": "マンガ全430話完結 · アニメ最終決戦へ",
+    "jaSummary": "ワン・フォー・オールを受け継いだデクがヒーロー社会の未来を懸けて最終戦争に挑む。",
     "tags": [
       "anime",
       "manga",
@@ -1105,6 +1196,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/21507",
     "mode": "both",
     "shortBridge": "37 Ep Complete",
+    "jaShortBridge": "全37話 完結",
+    "jaBridge": "ボンズ神作画 · アニメ全37話完結",
+    "jaSummary": "最強の超能力を持つ内気な少年モブが、人としての成長と友情を見つけていく名作。",
     "tags": [
       "anime",
       "manga",
@@ -1141,6 +1235,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/1575",
     "mode": "both",
     "shortBridge": "50 Ep Complete",
+    "jaShortBridge": "全50話 完結",
+    "jaBridge": "完結済 · 全50話（アニメ史に残る伝説の最終回）",
+    "jaSummary": "絶対遵守の力「ギアス」を手にしたルルーシュが仮面の男ゼロとして帝国に反逆する。",
     "tags": [
       "anime",
       "manga",
@@ -1177,6 +1274,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/1",
     "mode": "both",
     "shortBridge": "26 Ep Classic",
+    "jaShortBridge": "全26話 不朽の名作",
+    "jaBridge": "完結済 · 全26話（菅野よう子ジャズ名盤）",
+    "jaSummary": "2071年の太陽系を漂う賞金稼ぎスパイクたちの、粋で切ないスペースジャズ名作。",
     "tags": [
       "anime",
       "manga",
@@ -1213,6 +1313,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/anime/30",
     "mode": "both",
     "shortBridge": "26 Ep + EoE",
+    "jaShortBridge": "全26話 + 劇場版",
+    "jaBridge": "TV全26話 + Air/まごころを、君に",
+    "jaSummary": "巨大ロボットと人間の内面・孤独を極限まで突き詰めたアニメ史の転換点。",
     "tags": [
       "anime",
       "manga",
@@ -1248,6 +1351,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/46765",
     "mode": "manga",
     "shortBridge": "800+ War Ch",
+    "jaShortBridge": "800話+ 歴史大河",
+    "jaBridge": "週刊ヤングジャンプ連載中 · 800話超",
+    "jaSummary": "春秋戦国時代の中国。戦災孤児の信と若き王・嬴政が中華統一へ駆け上がる超大作。",
     "tags": [
       "manga",
       "toprated"
@@ -1282,6 +1388,9 @@ window.ANV_CATALOG = [
     "anilistUrl": "https://anilist.co/manga/30051",
     "mode": "manga",
     "shortBridge": "276 Ch Legend",
+    "jaShortBridge": "全276話 伝説",
+    "jaBridge": "井上雄彦 · バスケ漫画の不滅の金字塔（全276話）",
+    "jaSummary": "不良少年・桜木花道が湘北高校バスケ部で才能を開花させ、全国制覇へ挑む永遠の名作。",
     "tags": [
       "manga",
       "toprated"
@@ -1293,29 +1402,41 @@ window.ANV_PACKS = [
   {
     id: "newgen",
     kicker: "2026-2027 PEAK HYPE · 6 TITLES",
+    jaKicker: "2026-2027 話題沸騰 · 6作品",
     title: "New-Gen Sakuga & Jump Pack",
+    jaTitle: "新世代・神作画＆ジャンプ厳選",
     subtitle: "The exact shows & manga dominating every timeline right now",
+    jaSubtitle: "今SNSを席巻している最前線のアニメ＆マンガ6本",
     ids: [1, 2, 4, 6, 10, 15],
   },
   {
     id: "seinen",
     kicker: "PURE INK ARTISTRY · 6 TITLES",
+    jaKicker: "圧倒的画力＆青年漫画 · 6作品",
     title: "Dark Seinen & Manga Gods",
+    jaTitle: "ダーク青年＆神マンガ殿堂",
     subtitle: "The greatest manga panels and character arcs ever drawn",
+    jaSubtitle: "魂を揺さぶる筆致と重厚な物語の最高峰",
     ids: [13, 14, 9, 22, 23, 29],
   },
   {
     id: "cinema",
     kicker: "10/10 PLOT TWISTS · 6 TITLES",
+    jaKicker: "衝撃の展開＆神結末 · 6作品",
     title: "Midnight Mind-Benders",
+    jaTitle: "深夜の一気見・心理戦傑作選",
     subtitle: "Zero filler, unforgettable endings, pure late-night cinema",
+    jaSubtitle: "無駄一切なし、徹夜必至の頭脳戦＆SF名作",
     ids: [8, 17, 21, 32, 20, 34],
   },
   {
     id: "goats",
     kicker: "HALL OF FAME · 6 TITLES",
+    jaKicker: "オールタイム殿堂入り · 6作品",
     title: "Greatest Stories Ever Told",
+    jaTitle: "歴代最高評価・不滅の名作選",
     subtitle: "Highest-rated masterpieces across both anime and manga",
+    jaSubtitle: "アニメ・マンガ史に残る最高評価の王道名作6選",
     ids: [5, 3, 18, 16, 35, 33],
   },
 ];

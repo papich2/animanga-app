@@ -19,8 +19,8 @@
   --pine: #34D399;
   --line: rgba(255, 255, 255, 0.085);
   --line-hi: rgba(255, 255, 255, 0.17);
-  --display: "Syne", sans-serif;
-  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: "Syne", "Noto Sans JP", sans-serif;
+  --sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -156,6 +156,30 @@ body[data-mode="manga"] .hanko { background: linear-gradient(135deg, #F5C451, #C
 body[data-mode="all"] .ms-btn.active { color: #FFF; }
 
 .nav-right { display: flex; align-items: center; gap: 10px; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line-hi);
+}
+.ls-btn {
+  padding: 5px 10px; border-radius: 999px; border: none;
+  background: transparent; color: var(--muted);
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s var(--ease);
+}
+.ls-btn:hover { color: #FFF; }
+.ls-btn.active { background: var(--accent); color: #FFF; box-shadow: 0 2px 12px var(--accent-soft); }
+body[data-mode="anime"] .ls-btn.active,
+body[data-mode="manga"] .ls-btn.active { color: #06070A; }
+.pm-banner {
+  position: relative; height: 118px;
+  background: url("art/banner_2.jpg") center 28% / cover no-repeat;
+  border-bottom: 1px solid rgba(255, 51, 75, 0.28);
+  padding: 14px 18px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.pm-lang { position: relative; z-index: 2; background: rgba(10, 11, 16, 0.80); }
 .nav-list-pill {
   display: inline-flex;
   align-items: center;
@@ -830,12 +854,7 @@ body[data-mode="manga"] .btn-primary { background: linear-gradient(135deg, #F5C4
   border: 1px solid rgba(255, 51, 75, 0.42);
   box-shadow: 0 42px 120px rgba(0, 0, 0, 0.92), 0 0 90px rgba(255, 51, 75, 0.18);
 }
-.pm-banner {
-  position: relative; height: 118px;
-  background: url("art/banner_2.jpg") center 28% / cover no-repeat;
-  border-bottom: 1px solid rgba(255, 51, 75, 0.28);
-  padding: 14px 18px;
-}
+/* pm-banner styled above with flex layout for language pill */
 .pm-banner::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(6, 7, 10, 0.35) 0%, rgba(10, 11, 16, 0.96) 100%);
