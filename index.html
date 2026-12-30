@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>animanga.app · The 2027 Anime &amp; Manga Sanctuary (250,000+ Indexed)</title>
+<meta name="description" content="Watch Anime & Read Manga in one midnight Neo-Tokyo sanctuary: Solo Leveling, Jujutsu Kaisen, One Piece, Chainsaw Man, Frieren, Berserk, Vagabond & 250,000+ live AniList titles." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://animanga.app" />
+<meta property="og:title" content="animanga.app · The 2027 Anime &amp; Manga Sanctuary" />
+<meta property="og:description" content="250,000+ Anime & Manga in one dark cinema vault with exact Anime-to-Manga chapter bridges, trailers & official links." />
+<meta property="og:image" content="https://animanga.app/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="animanga.app · 2027 Anime &amp; Manga Sanctuary" />
+<meta name="twitter:description" content="Every iconic anime & manga + exact chapter continuation bridges in one place." />
+<meta name="twitter:image" content="https://animanga.app/og.jpg" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="theme-color" content="#06070A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body data-mode="all">
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Neo-Tokyo Glass Header -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="hanko" aria-hidden="true">漫</span>
+        <span class="nav-domain">animanga.app</span>
+        <span class="nav-jp-tag">アニメ × 漫画</span>
+      </a>
+
+      <!-- Kinetic 3-Way Dual Mode Switcher -->
+      <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Content mode">
+        <button class="ms-btn active" data-mode="all" type="button">✦ ALL</button>
+        <button class="ms-btn" data-mode="anime" type="button">▶ ANIME</button>
+        <button class="ms-btn" data-mode="manga" type="button">📖 MANGA</button>
+      </div>
+
+      <div class="nav-right">
+        <a href="#vault" class="nav-list-pill" id="navMyListBtn">
+          <span>★ 2027 List</span>
+          <span class="nav-count" id="navListCount">0</span>
+        </a>
+        <button class="audio-pill" data-audio-toggle type="button" aria-pressed="false">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-audio-lbl>Tokyo Lo-Fi</span>
+        </button>
+        <button class="nav-pass-btn" id="navPassBtn" type="button">Unlock 250,000+</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <!-- FULL-BLEED NEO-TOKYO CINEMA HERO SPOTLIGHT -->
+      <section class="hero-stage" id="heroStage">
+        <div class="hero-bg-layer">
+          <img class="hero-banner-img" id="heroBannerImg" src="art/banner_2.jpg" alt="Spotlight cinema backdrop" />
+          <div class="hero-grad"></div>
+          <div class="hero-halftone" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-top-hud">
+          <div class="hud-left">
+            <span class="live-pill"><i class="dot"></i> 250,000+ ANIME &amp; MANGA · ANILIST LIVE</span>
+            <span class="hud-jp-stamp">2027 深夜アーカイブ</span>
+          </div>
+          <div class="hud-right">
+            <div class="curator-pill">
+              <img src="avatar.jpg" alt="@crlaze" />
+              <span>Curated by <b>@crlaze</b></span>
+            </div>
+            <span class="score-pill" id="heroScorePill">★ 8.3 / 10</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="hero-mode-badge" id="heroModeBadge">ANIME + MANGA</span>
+              <span class="hero-jp" id="heroJp">呪術廻戦</span>
+              <span class="hero-studio" id="heroStudio">MAPPA · 2020</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">JUJUTSU KAISEN</h1>
+            <p class="hero-desc" id="heroDesc">Cursed energy, Domain Expansions, and Satoru Gojo tearing through Shibuya and the Culling Game.</p>
+
+            <!-- SIGNATURE DUAL BRIDGE BANNER -->
+            <div class="bridge-banner" id="heroBridgeBanner">
+              <span class="bb-tag">⚡ ANIME → MANGA BRIDGE</span>
+              <span class="bb-text" id="heroBridgeText">S2 Shibuya ends at Ch. 137 · Start Manga at Ch. 138</span>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-primary" id="heroOpenBtn" type="button">▶ Watch Trailer &amp; Open Vault</button>
+              <button class="btn-ghost" id="heroReadBtn" type="button">📖 Jump to Manga</button>
+              <button class="btn-star" id="heroSaveBtn" type="button">★ Save</button>
+            </div>
+          </div>
+
+          <!-- Right Floating 3D Key Visual Poster -->
+          <div class="hero-poster-col">
+            <div class="hero-poster-frame" id="heroPosterFrame">
+              <img id="heroPosterImg" src="art/cover_2.jpg" alt="Spotlight Poster" />
+              <div class="hp-glare" aria-hidden="true"></div>
+              <div class="hp-footer">
+                <span id="heroPosterMeta">ANIME · MANGA</span>
+                <span id="heroPosterScore">★ 8.3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-World Interactive Cinema Filmstrip Selector -->
+        <div class="hero-strip" id="heroStrip"></div>
+      </section>
+
+      <!-- LIVE 250,000+ ANIME & MANGA SEARCH + FILTER BAR -->
+      <section class="vault-sec" id="vault">
+        <div class="vault-header">
+          <div>
+            <div class="sec-kicker">DUAL SANCTUARY · ANIME WATCH + MANGA READ + EXACT CHAPTER BRIDGES</div>
+            <h2 class="sec-h2">The <em>250,000+</em> AniManga Vault</h2>
+          </div>
+
+          <div class="search-wrap">
+            <div class="search-box">
+              <span class="s-ico">⌕</span>
+              <input id="globalSearch" type="text" placeholder="Search 250,000+ Anime & Manga live (Solo Leveling, Berserk, Dandadan, Naruto)..." autocomplete="off" />
+              <button class="rand-btn" id="randomBtn" type="button">🎲 Random Peak</button>
+            </div>
+            <div class="search-status" id="liveApiNote">Live AniList GraphQL search active · finds any Anime &amp; Manga instantly</div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-pills" id="filterPills">
+            <button class="fpill active" data-cat="all" type="button">🔥 All 36 Iconic Picks</button>
+            <button class="fpill" data-cat="newgen" type="button">⚡ 2026-2027 New-Gen Hype</button>
+            <button class="fpill" data-cat="bridge" type="button">📺 Anime + Manga Bridge</button>
+            <button class="fpill" data-cat="manga" type="button">📖 Manga &amp; Manhwa Gods</button>
+            <button class="fpill" data-cat="toprated" type="button">🏆 Top Rated All-Time</button>
+            <button class="fpill" data-cat="saved" type="button">★ My 2027 List</button>
+          </div>
+          <div class="vault-counter" id="vaultCounter"><b>36</b> flagship titles · <b>250,000+</b> live searchable</div>
+        </div>
+
+        <!-- 4-Column Tall Collector's Poster Grid -->
+        <div class="poster-grid" id="posterGrid"></div>
+      </section>
+
+      <!-- SECTION 3: 2027 ANIME & MANGA STARTER PACKS -->
+      <section class="packs-sec" id="packs">
+        <div class="packs-head">
+          <div>
+            <div class="sec-kicker">ONE-CLICK 2027 COLLECTIONS · ZERO FILLER</div>
+            <h2 class="sec-h2">Curated <em>2027</em> Binge &amp; Read Packs</h2>
+          </div>
+          <span class="vault-counter">Save any 6-title pack directly to your 2027 List</span>
+        </div>
+        <div class="packs-grid" id="packsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><b>animanga.app</b> · 2027 Anime &amp; Manga Sanctuary curated by <a href="https://x.com/crlaze" target="_blank" rel="noopener">@crlaze</a></span>
+      <span>Powered by live AniList database · Official MANGA Plus, VIZ, Webtoon &amp; Crunchyroll links</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: NEO-TOKYO CINEMA THEATER & MANGA CHAPTER BRIDGE MODAL -->
+  <div class="modal-bg hidden" id="theaterModal" role="dialog" aria-modal="true">
+    <div class="theater-modal">
+      <div class="tm-stage" id="tmStage">
+        <img class="tm-banner" id="tmBanner" src="" alt="" />
+        <div class="tm-stage-grad"></div>
+        <button class="tm-close" id="tmCloseBtn" type="button" aria-label="Close">×</button>
+        <button class="tm-play-btn hidden" id="tmPlayTrailerBtn" type="button">
+          <span class="tm-play-ico">▶</span>
+          <span>Play Official HD Trailer</span>
+        </button>
+        <div class="tm-iframe-wrap hidden" id="tmIframeWrap"></div>
+      </div>
+
+      <div class="tm-body">
+        <div class="tm-poster-col">
+          <img class="tm-poster" id="tmPoster" src="" alt="" />
+          <div class="tm-stats" id="tmStats"></div>
+        </div>
+        <div class="tm-info">
+          <div class="tm-tags">
+            <span class="tm-badge" id="tmModeBadge">ANIME + MANGA</span>
+            <span class="tm-score" id="tmScore">★ 9.0</span>
+            <span class="tm-studio" id="tmStudio">MAPPA · 2024</span>
+          </div>
+          <h3 class="tm-title" id="tmTitle">Title</h3>
+          <div class="tm-jp" id="tmJp">日本語タイトル</div>
+          <p class="tm-summary" id="tmSummary"></p>
+
+          <div class="tm-bridge-card">
+            <div class="tmb-lbl">⚡ ANIME → MANGA CONTINUATION BRIDGE</div>
+            <div class="tmb-val" id="tmBridge"></div>
+          </div>
+
+          <div class="tm-genres" id="tmGenres"></div>
+
+          <div class="tm-cta-row">
+            <a class="btn-primary" id="tmWatchLink" href="#" target="_blank" rel="noopener">▶ Watch Anime Official ↗</a>
+            <a class="btn-cyan" id="tmReadLink" href="#" target="_blank" rel="noopener">📖 Read Manga Official ↗</a>
+            <button class="btn-star" id="tmSaveBtn" type="button">★ Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: HARD ENTRY GATE ON LOAD (YOMIRU-STYLE · ZERO CLOSE BUTTON · ZERO OPEN POST · ZERO BYPASS) -->
+  <div class="modal-bg" id="passModal" role="dialog" aria-modal="true">
+    <div class="pass-modal">
+      <div class="pm-banner">
+        <span class="pm-seal">漫 2027 ANIMANGA PASS · 250,000+ TITLES</span>
+      </div>
+      <div class="pm-body">
+        <div class="pm-author">
+          <div class="pm-a-left">
+            <img src="avatar.jpg" alt="Crláze" />
+            <div>
+              <div class="pm-name">Crláze</div>
+              <div class="pm-handle">@crlaze · animanga.app</div>
+            </div>
+          </div>
+          <span class="pm-pill">Anime + Manga</span>
+        </div>
+
+        <h3 class="pm-title" id="pmTitle">Unlock 250,000+ Anime &amp; Manga</h3>
+        <p class="pm-sub">Instant browser access to Solo Leveling, Jujutsu Kaisen, One Piece, Chainsaw Man, Berserk, Vagabond, exact chapter bridges &amp; live search.</p>
+
+        <div class="pm-tiles">
+          <div class="pm-tile" id="pmTile1">
+            <span class="pm-t-ico">♥</span>
+            <div><div class="pm-t-lbl">Like &amp; Bookmark</div><div class="pm-t-sub">Save for 2027</div></div>
+          </div>
+          <div class="pm-tile" id="pmTile2">
+            <span class="pm-t-ico">↗</span>
+            <div><div class="pm-t-lbl">Share → Copy link</div><div class="pm-t-sub">Includes ?s= tag</div></div>
+          </div>
+        </div>
+
+        <div class="pm-prog">
+          <span class="pm-seg active" id="pmSeg1"></span>
+          <span class="pm-seg" id="pmSeg2"></span>
+        </div>
+
+        <div id="pmStep1">
+          <div class="pm-row-hdr"><span>Step 1 · Paste @crlaze post share link</span></div>
+          <p class="pm-hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
+          <div class="pm-input-box">
+            <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/...?s=20" autocomplete="off" />
+            <button class="pm-paste" id="pmPasteBtn" type="button">Paste</button>
+          </div>
+          <div class="pm-err" id="pmErr"></div>
+          <button class="pm-cta" id="pmContinueBtn" type="button">Continue to Step 2 →</button>
+        </div>
+
+        <div id="pmStep2" class="hidden">
+          <div class="pm-row-hdr">
+            <span>Step 2 · Follow @crlaze on X</span>
+            <span style="color:#34D399;font-family:var(--mono);font-size:11px;">Step 1 Verified ✓</span>
+          </div>
+          <p class="pm-hint">Tap Follow below to unlock the entire <b>250,000+ Anime &amp; Manga Sanctuary</b> automatically in 4 seconds.</p>
+          <a class="pm-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="margin-top:12px;">Follow @crlaze on X ↗</a>
+          <div class="pm-verify hidden" id="pmVerifyWrap">
+            <div class="pm-vbar"><div class="pm-vfill" id="pmVerifyFill"></div></div>
+            <div class="pm-vtxt" id="pmVerifyTxt">Verifying @crlaze follow...</div>
+          </div>
+          <button class="pm-back" id="pmBackBtn" type="button">← Back to Step 1</button>
+        </div>
+
+        <div id="pmDone" class="hidden">
+          <div class="pm-row-hdr" style="margin-top:14px;">
+            <span style="color:#34D399;">✓ 2027 AniManga Pass Active</span>
+            <span style="font-family:var(--mono);font-size:11px;color:#F5C451;">250,000+ OPEN</span>
+          </div>
+          <p class="pm-hint" style="margin-top:8px;">All 36 flagship worlds, HD trailers, exact Anime-to-Manga chapter bridges &amp; live 250,000+ search are unlocked.</p>
+          <button class="pm-cta" id="pmEnterBtn" type="button" style="margin-top:14px;">Enter Sanctuary ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog.js?v=1"></script>
+  <script src="anime_audio.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
