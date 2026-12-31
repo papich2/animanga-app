@@ -61,9 +61,8 @@
       pmT1Sub: "Save for 2027",
       pmT2: "Share → Copy link",
       pmT2Sub: "Includes ?s= tag",
-      pmS1Hdr: "Step 1 · Copy link from the post",
-      pmOpenPost: "Open post ↗",
-      pmS1HintHtml: `Open the <b>@crlaze</b> post (<a class="pm-open-x" href="${CFG.postUrl}" target="_blank" rel="noopener">Open post ↗</a>), tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.`,
+      pmS1Hdr: "Step 1 · Paste @crlaze post share link",
+      pmS1HintHtml: 'On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.',
       pmPaste: "Paste",
       pmContinue: "Continue to Step 2 →",
       pmS2Hdr: "Step 2 · Follow @crlaze on X",
@@ -76,8 +75,7 @@
       pmEnter: "Enter Sanctuary ↓",
       errEmpty: "Paste the @crlaze post link first to continue.",
       errNoS: "Use Share → Copy link on X so the link includes ?s=20 (not the browser URL).",
-      errWrongPost: "Wrong post link. Tap 'Open post ↗' above, then Share → Copy link on that post.",
-      errInvalid: "Open the @crlaze post above, tap Share → Copy link, and paste it here.",
+      errInvalid: "Paste @crlaze's X share link (x.com/crlaze/status/...?s=20).",
       errClip: "Press Ctrl+V / Cmd+V inside the box to paste.",
       verifying: (s) => `Verifying @${CFG.handle} follow... ${s}s`,
       verified: "2027 AniManga Pass Active ✓",
@@ -138,9 +136,8 @@
       pmT1Sub: "2027年用に保存",
       pmT2: "共有 → リンクをコピー",
       pmT2Sub: "?s= 付きのURL",
-      pmS1Hdr: "ステップ1 · 投稿のリンクをコピー",
-      pmOpenPost: "投稿を開く ↗",
-      pmS1HintHtml: `<b>@crlaze</b> の投稿（<a class="pm-open-x" href="${CFG.postUrl}" target="_blank" rel="noopener">投稿を開く ↗</a>）で <b>共有 → リンクをコピー</b>（<b>?s=</b> 付き）を押し、下に貼り付けてください。`,
+      pmS1Hdr: "ステップ1 · @crlazeの投稿共有リンクを貼り付け",
+      pmS1HintHtml: 'アクセス元の <b>@crlaze</b> の投稿で <b>共有 → リンクをコピー</b>（<b>?s=</b> 付き）を押し、下に貼り付けてください。',
       pmPaste: "貼付",
       pmContinue: "ステップ2へ進む →",
       pmS2Hdr: "ステップ2 · Xで@crlazeをフォロー",
@@ -153,8 +150,7 @@
       pmEnter: "保管庫に入る ↓",
       errEmpty: "先に@crlazeの投稿リンクを貼り付けてください。",
       errNoS: "ブラウザURLではなく、Xの「共有 → リンクをコピー」(?s=20付き) を使用してください。",
-      errWrongPost: "別の投稿リンクです。上の「投稿を開く ↗」から対象ポストを開き、「共有 → リンクをコピー」してください。",
-      errInvalid: "上の「投稿を開く ↗」から対象ポストを開き、共有リンク (?s=20付き) を貼り付けてください。",
+      errInvalid: "@crlazeのX共有リンク (x.com/crlaze/status/...?s=20) を貼り付けてください。",
       errClip: "入力欄で Ctrl+V / Cmd+V を押して貼り付けてください。",
       verifying: (s) => `@${CFG.handle} のフォローを確認中... 残り${s}秒`,
       verified: "2027パス発行完了 ✓",
@@ -289,8 +285,6 @@
   const pmS1Hint = document.getElementById("pmS1Hint");
   const pmS2Hint = document.getElementById("pmS2Hint");
 
-  const pmOpenPost = document.getElementById("pmOpenPost");
-  if (pmOpenPost) pmOpenPost.href = CFG.postUrl;
   pmFollowBtn.href = CFG.followUrl;
 
   // ===== APPLY LANGUAGE (EN / 日本語) =====
@@ -740,12 +734,12 @@
     const tr = T();
     const s = (raw || "").trim();
     if (!s) return { ok: false, msg: tr.errEmpty };
-    if (/^(?:https?:\/\/)?t\.co\/[A-Za-z0-9]+/i.test(s)) return { ok: true };
-    const m = s.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/(?:crlaze|i)\/status\/(\d+)/i);
-    if (!m) return { ok: false, msg: tr.errInvalid };
-    if (CFG.postId && m[1] !== CFG.postId) return { ok: false, msg: tr.errWrongPost };
-    if (!/[?&]s=\d+/i.test(s)) return { ok: false, msg: tr.errNoS };
-    return { ok: true };
+    const isShort = /^(?:https?:\/\/)?t\.co\/[A-Za-z0-9]+/i.test(s);
+    const isStatus = /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/crlaze\/status\/\d+/i.test(s);
+    if (isShort) return { ok: true };
+    if (isStatus && /[?&]s=\d+/i.test(s)) return { ok: true };
+    if (isStatus) return { ok: false, msg: tr.errNoS };
+    return { ok: false, msg: tr.errInvalid };
   }
 
   pmContinueBtn.addEventListener("click", () => {
