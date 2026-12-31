@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=5" />
+<link rel="stylesheet" href="styles.css?v=6" />
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -57,7 +57,7 @@
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           <span data-audio-lbl>Tokyo Lo-Fi</span>
         </button>
-        <button class="nav-pass-btn" id="navPassBtn" type="button">Unlock 250,000+</button>
+        <a class="nav-pass-btn" id="navSupportBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;" data-i18n="supportDev">Support dev @crlaze ↗</a>
       </div>
     </div>
   </header>
@@ -78,10 +78,10 @@
             <span class="hud-jp-stamp">2027 深夜アーカイブ</span>
           </div>
           <div class="hud-right">
-            <div class="curator-pill">
+            <a class="curator-pill" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
               <img src="avatar.jpg" alt="@crlaze" />
-              <span id="curatorText">Curated by <b>@crlaze</b></span>
-            </div>
+              <span id="curatorText">Support dev <b>@crlaze</b> ↗</span>
+            </a>
             <span class="score-pill" id="heroScorePill">★ 8.3 / 10</span>
           </div>
         </div>
@@ -176,7 +176,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span><b>animanga.app</b> · 2027 Anime &amp; Manga Sanctuary curated by <a href="https://x.com/crlaze" target="_blank" rel="noopener">@crlaze</a></span>
+      <span><b>animanga.app</b> · 100% free 2027 Anime &amp; Manga Sanctuary · <a href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener">Support dev @crlaze ↗</a></span>
       <span>Powered by live AniList database · Official MANGA Plus, VIZ, Webtoon &amp; Crunchyroll links</span>
     </div>
   </footer>
@@ -227,86 +227,8 @@
     </div>
   </div>
 
-  <!-- MODAL 2: HARD ENTRY GATE ON LOAD (YOMIRU-STYLE · ZERO CLOSE BUTTON · ZERO OPEN POST · ZERO BYPASS) -->
-  <div class="modal-bg" id="passModal" role="dialog" aria-modal="true">
-    <div class="pass-modal">
-      <div class="pm-banner">
-        <span class="pm-seal" data-i18n="pmSeal">漫 2027 ANIMANGA PASS · 250,000+ TITLES</span>
-        <div class="lang-switch pm-lang" role="group" aria-label="Language">
-          <button class="ls-btn active" data-lang="en" type="button">EN</button>
-          <button class="ls-btn" data-lang="ja" type="button">日本語</button>
-        </div>
-      </div>
-      <div class="pm-body">
-        <div class="pm-author">
-          <div class="pm-a-left">
-            <img src="avatar.jpg" alt="Crláze" />
-            <div>
-              <div class="pm-name">Crláze</div>
-              <div class="pm-handle">@crlaze · animanga.app</div>
-            </div>
-          </div>
-          <span class="pm-pill" data-i18n="pmPill">Anime + Manga</span>
-        </div>
-
-        <h3 class="pm-title" id="pmTitle" data-i18n="pmTitle">Unlock 250,000+ Anime &amp; Manga</h3>
-        <p class="pm-sub" data-i18n="pmSub">Instant browser access to Solo Leveling, Jujutsu Kaisen, One Piece, Chainsaw Man, Berserk, Vagabond, exact chapter bridges &amp; live search.</p>
-
-        <div class="pm-tiles">
-          <div class="pm-tile" id="pmTile1">
-            <span class="pm-t-ico">♥</span>
-            <div><div class="pm-t-lbl" data-i18n="pmT1">Like &amp; Bookmark</div><div class="pm-t-sub" data-i18n="pmT1Sub">Save for 2027</div></div>
-          </div>
-          <div class="pm-tile" id="pmTile2">
-            <span class="pm-t-ico">↗</span>
-            <div><div class="pm-t-lbl" data-i18n="pmT2">Share → Copy link</div><div class="pm-t-sub" data-i18n="pmT2Sub">Includes ?s= tag</div></div>
-          </div>
-        </div>
-
-        <div class="pm-prog">
-          <span class="pm-seg active" id="pmSeg1"></span>
-          <span class="pm-seg" id="pmSeg2"></span>
-        </div>
-
-        <div id="pmStep1">
-          <div class="pm-row-hdr"><span data-i18n="pmS1Hdr">Step 1 · Paste @crlaze post share link</span></div>
-          <p class="pm-hint" id="pmS1Hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
-          <div class="pm-input-box">
-            <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/...?s=20" autocomplete="off" />
-            <button class="pm-paste" id="pmPasteBtn" data-i18n="pmPaste" type="button">Paste</button>
-          </div>
-          <div class="pm-err" id="pmErr"></div>
-          <button class="pm-cta" id="pmContinueBtn" data-i18n="pmContinue" type="button">Continue to Step 2 →</button>
-        </div>
-
-        <div id="pmStep2" class="hidden">
-          <div class="pm-row-hdr">
-            <span data-i18n="pmS2Hdr">Step 2 · Follow @crlaze on X</span>
-            <span style="color:#34D399;font-family:var(--mono);font-size:11px;" data-i18n="pmS1Ok">Step 1 Verified ✓</span>
-          </div>
-          <p class="pm-hint" id="pmS2Hint">Tap Follow below to unlock the entire <b>250,000+ Anime &amp; Manga Sanctuary</b> automatically in 4 seconds.</p>
-          <a class="pm-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" data-i18n="pmFollow" style="margin-top:12px;">Follow @crlaze on X ↗</a>
-          <div class="pm-verify hidden" id="pmVerifyWrap">
-            <div class="pm-vbar"><div class="pm-vfill" id="pmVerifyFill"></div></div>
-            <div class="pm-vtxt" id="pmVerifyTxt">Verifying @crlaze follow...</div>
-          </div>
-          <button class="pm-back" id="pmBackBtn" data-i18n="pmBack" type="button">← Back to Step 1</button>
-        </div>
-
-        <div id="pmDone" class="hidden">
-          <div class="pm-row-hdr" style="margin-top:14px;">
-            <span style="color:#34D399;" data-i18n="pmDoneHdr">✓ 2027 AniManga Pass Active</span>
-            <span style="font-family:var(--mono);font-size:11px;color:#F5C451;">250,000+ OPEN</span>
-          </div>
-          <p class="pm-hint" style="margin-top:8px;" data-i18n="pmDoneSub">All 36 flagship worlds, HD trailers, exact Anime-to-Manga chapter bridges &amp; live 250,000+ search are unlocked.</p>
-          <button class="pm-cta" id="pmEnterBtn" data-i18n="pmEnter" type="button" style="margin-top:14px;">Enter Sanctuary ↓</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="catalog.js?v=5"></script>
-  <script src="anime_audio.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="catalog.js?v=6"></script>
+  <script src="anime_audio.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

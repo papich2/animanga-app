@@ -10,10 +10,9 @@
       modeAnime: "▶ ANIME",
       modeManga: "📖 MANGA",
       navList: "★ 2027 List",
-      passClosed: "Unlock 250,000+",
-      passOpen: "✓ 250,000+ Open",
+      supportDev: "Support dev @crlaze ↗",
       livePill: "250,000+ ANIME & MANGA · ANILIST LIVE",
-      curatorHtml: 'Curated by <b>@crlaze</b>',
+      curatorHtml: 'Support dev <b>@crlaze</b> ↗',
       bridgeTag: "⚡ ANIME → MANGA BRIDGE",
       heroOpen: "▶ Watch Trailer & Open Vault",
       heroRead: "📖 Jump to Manga",
@@ -85,10 +84,9 @@
       modeAnime: "▶ アニメ",
       modeManga: "📖 マンガ",
       navList: "★ 2027リスト",
-      passClosed: "250,000+を解放",
-      passOpen: "✓ 250,000+解放済",
+      supportDev: "開発者 @crlaze を応援 ↗",
       livePill: "250,000+ アニメ＆マンガ · ANILIST連動",
-      curatorHtml: 'キュレーション: <b>@crlaze</b>',
+      curatorHtml: '開発者を応援: <b>@crlaze</b> ↗',
       bridgeTag: "⚡ アニメ → マンガ続き",
       heroOpen: "▶ 公式PVを見て詳細を開く",
       heroRead: "📖 マンガの続きへ",
@@ -187,18 +185,7 @@
   let verifyTimer = null;
   let activeModalItem = null;
 
-  // ===== PASS & 2027 SAVED LIST =====
-  function isUnlocked() {
-    const qs = new URLSearchParams(location.search);
-    if (qs.get("unlocked") === "1" || qs.get("demo") === "1") return true;
-    try {
-      const raw = localStorage.getItem(CFG.passKey);
-      return raw ? Number(JSON.parse(raw).exp) > Date.now() : false;
-    } catch { return false; }
-  }
-  function setUnlocked() {
-    try { localStorage.setItem(CFG.passKey, JSON.stringify({ exp: Date.now() + CFG.passHours * 3600 * 1000 })); } catch {}
-  }
+  // ===== 2027 SAVED LIST (100% OPEN ACCESS, ZERO GATE) =====
   function getSavedIds() {
     try { return JSON.parse(localStorage.getItem(CFG.listKey) || "[]"); } catch { return []; }
   }
@@ -215,7 +202,6 @@
   const langBtns = document.querySelectorAll(".ls-btn");
   const navListCount = document.getElementById("navListCount");
   const navMyListBtn = document.getElementById("navMyListBtn");
-  const navPassBtn = document.getElementById("navPassBtn");
   const curatorText = document.getElementById("curatorText");
   const vaultHeading = document.getElementById("vaultHeading");
   const packsHeading = document.getElementById("packsHeading");
@@ -264,29 +250,6 @@
   const tmReadLink = document.getElementById("tmReadLink");
   const tmSaveBtn = document.getElementById("tmSaveBtn");
 
-  const passModal = document.getElementById("passModal");
-  const pmUrlInput = document.getElementById("pmUrlInput");
-  const pmPasteBtn = document.getElementById("pmPasteBtn");
-  const pmErr = document.getElementById("pmErr");
-  const pmContinueBtn = document.getElementById("pmContinueBtn");
-  const pmFollowBtn = document.getElementById("pmFollowBtn");
-  const pmBackBtn = document.getElementById("pmBackBtn");
-  const pmEnterBtn = document.getElementById("pmEnterBtn");
-  const pmStep1 = document.getElementById("pmStep1");
-  const pmStep2 = document.getElementById("pmStep2");
-  const pmDone = document.getElementById("pmDone");
-  const pmSeg1 = document.getElementById("pmSeg1");
-  const pmSeg2 = document.getElementById("pmSeg2");
-  const pmTile1 = document.getElementById("pmTile1");
-  const pmTile2 = document.getElementById("pmTile2");
-  const pmVerifyWrap = document.getElementById("pmVerifyWrap");
-  const pmVerifyFill = document.getElementById("pmVerifyFill");
-  const pmVerifyTxt = document.getElementById("pmVerifyTxt");
-  const pmS1Hint = document.getElementById("pmS1Hint");
-  const pmS2Hint = document.getElementById("pmS2Hint");
-
-  pmFollowBtn.href = CFG.followUrl;
-
   // ===== APPLY LANGUAGE (EN / 日本語) =====
   function applyLang(nextLang) {
     lang = nextLang === "ja" ? "ja" : "en";
@@ -303,8 +266,6 @@
     if (curatorText) curatorText.innerHTML = tr.curatorHtml;
     if (vaultHeading) vaultHeading.innerHTML = tr.vaultHeadingHtml;
     if (packsHeading) packsHeading.innerHTML = tr.packsHeadingHtml;
-    if (pmS1Hint) pmS1Hint.innerHTML = tr.pmS1HintHtml;
-    if (pmS2Hint) pmS2Hint.innerHTML = tr.pmS2HintHtml;
     globalSearch.placeholder = tr.searchPlaceholder;
     if (!searchQuery.trim()) liveApiNote.textContent = tr.searchIdle;
 
@@ -693,98 +654,6 @@
     selectHero(activeHeroId);
   });
 
-  // ===== HARD ENTRY GATE ON LOAD =====
-  function syncPassModal() {
-    if (isUnlocked()) {
-      pmStep1.classList.add("hidden"); pmStep2.classList.add("hidden"); pmDone.classList.remove("hidden");
-      pmSeg1.className = "pm-seg done"; pmSeg2.className = "pm-seg done";
-      pmTile1.classList.add("done"); pmTile2.classList.add("done");
-    } else if (sessionStorage.getItem(CFG.stepKey) === "2") {
-      pmStep1.classList.add("hidden"); pmStep2.classList.remove("hidden"); pmDone.classList.add("hidden");
-      pmSeg1.className = "pm-seg done"; pmSeg2.className = "pm-seg active";
-      pmTile1.classList.add("done"); pmTile2.classList.add("done");
-    } else {
-      pmStep1.classList.remove("hidden"); pmStep2.classList.add("hidden"); pmDone.classList.add("hidden");
-      pmSeg1.className = "pm-seg active"; pmSeg2.className = "pm-seg";
-      pmTile1.classList.remove("done"); pmTile2.classList.remove("done");
-    }
-  }
-  function openPassModal() {
-    pmErr.textContent = "";
-    syncPassModal();
-    passModal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-  function closePassModal() {
-    if (!isUnlocked()) return;
-    passModal.classList.add("hidden");
-    document.body.style.overflow = "";
-  }
-  passModal.addEventListener("click", (e) => { if (e.target === passModal && isUnlocked()) closePassModal(); });
-
-  pmPasteBtn.addEventListener("click", async () => {
-    pmErr.textContent = "";
-    try {
-      const t = await navigator.clipboard.readText();
-      if (t) pmUrlInput.value = t.trim(); else pmUrlInput.focus();
-    } catch { pmUrlInput.focus(); pmErr.textContent = T().errClip; }
-  });
-
-  function validateShareLink(raw) {
-    const tr = T();
-    const s = (raw || "").trim();
-    if (!s) return { ok: false, msg: tr.errEmpty };
-    const isShort = /^(?:https?:\/\/)?t\.co\/[A-Za-z0-9]+/i.test(s);
-    const isStatus = /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/crlaze\/status\/\d+/i.test(s);
-    if (isShort) return { ok: true };
-    if (isStatus && /[?&]s=\d+/i.test(s)) return { ok: true };
-    if (isStatus) return { ok: false, msg: tr.errNoS };
-    return { ok: false, msg: tr.errInvalid };
-  }
-
-  pmContinueBtn.addEventListener("click", () => {
-    const res = validateShareLink(pmUrlInput.value);
-    if (!res.ok) { pmErr.textContent = res.msg; return; }
-    pmErr.textContent = "";
-    sessionStorage.setItem(CFG.stepKey, "2");
-    syncPassModal();
-  });
-  pmUrlInput.addEventListener("keydown", (e) => { if (e.key === "Enter") pmContinueBtn.click(); });
-  pmBackBtn.addEventListener("click", () => {
-    if (verifyTimer) clearInterval(verifyTimer);
-    pmVerifyWrap.classList.add("hidden");
-    sessionStorage.setItem(CFG.stepKey, "1");
-    syncPassModal();
-  });
-  pmFollowBtn.addEventListener("click", () => {
-    if (verifyTimer) clearInterval(verifyTimer);
-    pmVerifyWrap.classList.remove("hidden");
-    let elapsed = 0;
-    const total = CFG.verifySeconds * 1000;
-    pmVerifyFill.style.width = "10%";
-    verifyTimer = setInterval(() => {
-      elapsed += 80;
-      const pct = Math.min(100, Math.round((elapsed / total) * 100));
-      const rem = Math.max(1, Math.ceil((total - elapsed) / 1000));
-      pmVerifyFill.style.width = `${pct}%`;
-      if (elapsed >= total) {
-        clearInterval(verifyTimer);
-        pmVerifyTxt.textContent = T().verified;
-        setUnlocked();
-        triggerSakugaBurst();
-        if (window.ANV_AUDIO) window.ANV_AUDIO.unlockChime();
-        setTimeout(() => { syncAll(); syncPassModal(); }, 250);
-      } else {
-        pmVerifyTxt.textContent = T().verifying(rem);
-      }
-    }, 80);
-  });
-  pmEnterBtn.addEventListener("click", closePassModal);
-  navPassBtn.addEventListener("click", () => {
-    if (isUnlocked()) document.getElementById("vault").scrollIntoView({ behavior: "smooth" });
-    else openPassModal();
-  });
-
   // ===== SEARCH, FILTERS & RANDOM PEAK =====
   filterPills.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -819,10 +688,6 @@
     navListCount.textContent = String(getSavedIds().length);
   }
   function syncAll() {
-    const ok = isUnlocked();
-    const tr = T();
-    navPassBtn.textContent = ok ? tr.passOpen : tr.passClosed;
-    navPassBtn.classList.toggle("unlocked", ok);
     syncSavedUI();
     renderHeroStrip();
     selectHero(activeHeroId);
@@ -831,12 +696,10 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT") return;
-    if (e.key === "Escape") { closeTheater(); closePassModal(); }
+    if (e.key === "Escape") { closeTheater(); }
   });
 
-  window.__anv = { selectHero, setMode, applyLang, openTheater, openPassModal, triggerSakugaBurst };
+  window.__anv = { selectHero, setMode, applyLang, openTheater, triggerSakugaBurst };
 
   applyLang(lang);
-  if (isUnlocked()) closePassModal();
-  else openPassModal();
 })();
