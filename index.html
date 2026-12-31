@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body data-mode="all">
   <canvas id="emberCanvas" aria-hidden="true"></canvas>
@@ -265,10 +265,13 @@
         </div>
 
         <div id="pmStep1">
-          <div class="pm-row-hdr"><span data-i18n="pmS1Hdr">Step 1 · Paste @crlaze post share link</span></div>
-          <p class="pm-hint" id="pmS1Hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
+          <div class="pm-row-hdr">
+            <span data-i18n="pmS1Hdr">Step 1 · Copy link from the post</span>
+            <a class="pm-open-x" id="pmOpenPost" href="https://x.com/crlaze/status/2138506016253755737" target="_blank" rel="noopener" data-i18n="pmOpenPost">Open post ↗</a>
+          </div>
+          <p class="pm-hint" id="pmS1Hint">Open the <b>@crlaze</b> post (<a class="pm-open-x" href="https://x.com/crlaze/status/2138506016253755737" target="_blank" rel="noopener">Open post ↗</a>), tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
           <div class="pm-input-box">
-            <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/...?s=20" autocomplete="off" />
+            <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/2138506016253755737?s=20" autocomplete="off" />
             <button class="pm-paste" id="pmPasteBtn" data-i18n="pmPaste" type="button">Paste</button>
           </div>
           <div class="pm-err" id="pmErr"></div>
@@ -301,8 +304,8 @@
     </div>
   </div>
 
-  <script src="catalog.js?v=3"></script>
-  <script src="anime_audio.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="catalog.js?v=4"></script>
+  <script src="anime_audio.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
